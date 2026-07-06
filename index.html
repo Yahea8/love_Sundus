@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+
+<style>
+
+body{
+margin:0;
+background:black;
+font-family:sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+color:white;
+}
+
+.card{
+background:#111;
+padding:40px;
+border-radius:25px;
+text-align:center;
+width:320px;
+box-shadow:0 0 40px #ff4da6;
+position:relative;
+}
+
+.text{
+background:black;
+border:2px solid #ff4da6;
+padding:15px;
+border-radius:15px;
+margin-bottom:20px;
+min-height:30px;
+white-space:pre-line;
+}
+
+button{
+background:#ff6aa9;
+border:none;
+padding:12px 25px;
+border-radius:20px;
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 0 20px #ff4da6;
+margin:5px;
+}
+
+.love{
+position:absolute;
+color:#ff4da6;
+font-size:20px;
+animation:up 1.5s forwards;
+}
+
+@keyframes up{
+0%{opacity:1;transform:translateY(0);}
+100%{opacity:0;transform:translateY(-100px);}
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+
+</head>
+
+<body onclick="showLove(event)">
+
+<!-- الصفحة الاولى -->
+
+<div id="p1" class="card">
+<div id="t1" class="text"></div>
+<button onclick="next(2)">نعم</button>
+</div>
+
+<!-- الصفحة الثانية -->
+
+<div id="p2" class="card hidden">
+<div id="t2" class="text"></div>
+<button onclick="next(3)">شنو هو؟</button>
+</div>
+
+<!-- الصفحة الثالثة -->
+
+<div id="p3" class="card hidden">
+<div id="t3" class="text"></div>
+<button onclick="next(4)">اسألني</button>
+</div>
+
+<!-- الصفحة الرابعة -->
+
+<div id="p4" class="card hidden">
+<div id="t4" class="text"></div>
+
+<button onclick="next(5)">ها!!</button>
+<button id="noBtn">لا</button>
+
+</div>
+
+<!-- الصفحة الخامسة -->
+
+<div id="p5" class="card hidden">
+<div id="t5" class="text"></div>
+<button onclick="next(6)">مدري</button>
+</div>
+
+<!-- الصفحة السادسة -->
+
+<div id="p6" class="card hidden">
+<div id="t6" class="text"></div>
+<button onclick="next(7)">❤️</button>
+</div>
+
+<!-- النهاية -->
+
+<div id="p7" class="card hidden">
+<div id="t7" class="text"></div>
+<button onclick="hearts()">اعشقج</button>
+</div>
+
+<script>
+
+/* الكتابة حرف حرف */
+
+function typeText(id,text){
+let i=0;
+let el=document.getElementById(id);
+el.innerHTML="";
+
+let timer=setInterval(()=>{
+el.innerHTML+=text[i];
+i++;
+if(i>=text.length) clearInterval(timer);
+},60);
+}
+
+/* الانتقال */
+
+function next(n){
+
+document.querySelectorAll(".card").forEach(e=>e.classList.add("hidden"));
+
+let page=document.getElementById("p"+n);
+page.classList.remove("hidden");
+
+if(n==2) typeText("t2","😋 سندس عندي سؤال");
+if(n==3) typeText("t3","😶 بس مستحي اسألج");
+if(n==4) typeText("t4","تحبيني 👈🏻👉🏻؟");
+if(n==5) typeText("t5","شنو ها تحبيني لو لا 😤؟");
+if(n==6) typeText("t6","اذا تحبيني دوسي على القلب ❤️");
+if(n==7) typeText("t7",`أحبج حب ما ينقاس بالأيام
+أحبج نبض يسكن داخل الأيام
+لو كل العالم يبعد عن دربي
+تبقين انتي البداية والختام
+
+اموت عليج حياتي لج
+ما اعرف كلش حبيتج
+بالي مشغول بيج 24 ساعة
+ميت عليج
+
+مدا اكدر اوصلج شعوري
+بس راح اكتفي بهذا الحجي
+بس حضل سندس يا احلى انسانه وجملهن 😽❤️`);
+
+}
+
+/* احبج رقيه لما تضغط */
+
+function showLove(e){
+
+let t=document.createElement("div");
+
+t.className="love";
+t.innerText="احبج سندس";
+
+t.style.left=e.clientX+"px";
+t.style.top=e.clientY+"px";
+
+document.body.appendChild(t);
+
+setTimeout(()=>t.remove(),1500);
+
+}
+
+/* قلوب النهاية */
+
+function hearts(){
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.className="love";
+h.innerText="❤️";
+
+h.style.left=Math.random()*100+"vw";
+h.style.top="90vh";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),3000);
+
+},300);
+
+}
+
+/* زر لا يهرب */
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+let x=Math.random()*200-100;
+let y=Math.random()*200-100;
+
+noBtn.style.transform=`translate(${x}px,${y}px)`;
+
+});
+
+/* بداية الكتابة */
+
+typeText("t1","انتِ سندس ؟");
+
+</script>
+
+</body>
+</html>
